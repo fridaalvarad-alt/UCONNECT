@@ -1,0 +1,1204 @@
+/* =========================================================
+   UCONNECT · componentes.css
+   Componentes reutilizables del Design System:
+   1. Botones          7. Barra de navegación inferior
+   2. Chips y filtros  8. Hojas inferiores (dialog)
+   3. Pastillas        9. Avisos (toast)
+   4. Tarjetas        10. Formularios
+   5. Carruseles      11. Estados vacíos y sin conexión
+   6. Encabezados     12. Listas de pasos
+                      13. Pantallas por pasos
+   ========================================================= */
+
+/* ---------- 1. Botones ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 24px;
+  border-radius: var(--radio-pastilla);
+  border: 1px solid transparent;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.boton:active {
+  transform: scale(0.98);
+}
+
+.boton:disabled,
+.boton[aria-disabled='true'] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.boton--primario {
+  background: var(--base-navy);
+  color: var(--texto-invertido);
+}
+
+.boton--azul {
+  background: var(--base-azul);
+  color: var(--texto-invertido);
+}
+
+.boton--secundario {
+  background: var(--fondo-blanco);
+  color: var(--texto-principal);
+  border-color: var(--base-navy);
+}
+
+.boton--peligro {
+  background: var(--fondo-blanco);
+  color: var(--base-azul);
+  border-color: var(--base-azul);
+}
+
+.boton--compacto {
+  min-height: 40px;
+  width: auto;
+  font-size: 14px;
+  padding: 8px 20px;
+}
+
+.enlace-texto {
+  display: inline-block;
+  padding: 6px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--base-azul);
+}
+
+.enlace-texto--subrayado {
+  text-decoration: underline;
+}
+
+/* Botón circular con borde (cerrar, volver, campana). */
+.boton-circular {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--base-navy);
+  background: var(--fondo-blanco);
+  color: var(--base-navy);
+}
+
+.boton-circular .icono {
+  width: 22px;
+  height: 22px;
+}
+
+.boton-circular--grande {
+  width: 46px;
+  height: 46px;
+  border: 0;
+}
+
+/* Punto azul de "pendientes" sobre la campana. */
+.boton-circular.tiene-pendientes {
+  position: relative;
+}
+
+.boton-circular.tiene-pendientes::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--base-azul);
+  border: 2px solid var(--fondo-blanco);
+}
+
+/* "Ver más →" pequeño de las tarjetas. */
+.boton-ver-mas {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: var(--radio-pastilla);
+  border: 1px solid var(--base-navy);
+  background: var(--fondo-blanco);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.boton-ver-mas .icono {
+  width: 12px;
+  height: 12px;
+}
+
+.boton-ver-mas--mini {
+  height: 18px;
+  padding: 0 8px;
+  font-size: 7px;
+}
+
+.boton-ver-mas--mini .icono {
+  width: 8px;
+  height: 8px;
+}
+
+/* ---------- 2. Chips y filtros ---------- */
+.fila-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 2px;
+}
+
+.fila-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 16px;
+  border-radius: var(--radio-pastilla);
+  border: 1px solid var(--borde-linea);
+  background: var(--fondo-blanco);
+  font-size: 13px;
+  letter-spacing: -0.05em;
+  color: var(--texto-principal);
+  white-space: nowrap;
+}
+
+.chip[aria-pressed='true'],
+.chip[aria-selected='true'],
+.chip.es-activo {
+  background: var(--base-navy);
+  border-color: var(--base-navy);
+  color: var(--texto-invertido);
+}
+
+/* Chips sobre el fondo azul (Inicio y categorías): sin borde. */
+.fila-chips--sobre-azul .chip {
+  border-color: transparent;
+}
+
+.chip--icono {
+  width: 36px;
+  padding: 0;
+}
+
+.chip--icono .icono {
+  width: 18px;
+  height: 18px;
+}
+
+/* Etiquetas de interés (buscador): borde fino y texto gris. */
+.etiqueta-interes {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: var(--radio-pastilla);
+  border: 1px solid var(--borde-linea);
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.etiqueta-interes[aria-pressed='true'] {
+  border-color: var(--base-navy);
+  color: var(--texto-principal);
+}
+
+/* ---------- 3. Pastillas, insignias y estados ---------- */
+.pastilla {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: var(--radio-pastilla);
+  background: var(--base-navy);
+  color: var(--texto-invertido);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.pastilla--mini {
+  height: 18px;
+  padding: 0 7px;
+  font-size: 7px;
+}
+
+/* Insignia oscura "Taller / Experiencia / Evento" sobre la foto. */
+.insignia-tipo {
+  position: absolute;
+  top: 10px;
+  left: 9px;
+  padding: 1px 8px;
+  border-radius: var(--radio-pastilla);
+  background: var(--insignia-oscura);
+  color: var(--texto-invertido);
+  font-size: 8px;
+}
+
+/* Etiqueta de color por tipo (resultados, reservas). */
+.etiqueta-tipo {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--radio-pastilla);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.etiqueta-tipo--evento {
+  background: var(--tipo-evento-suave);
+  color: var(--tipo-evento);
+}
+
+.etiqueta-tipo--experiencia {
+  background: var(--tipo-experiencia-suave);
+  color: var(--tipo-experiencia);
+}
+
+.etiqueta-tipo--taller {
+  background: var(--fondo-azul-suave);
+  color: var(--base-azul);
+}
+
+/* Estado de una reserva: punto + texto con borde. */
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--radio-pastilla);
+  border: 1px solid var(--base-azul);
+  color: var(--base-azul);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.estado::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.estado--navy {
+  border-color: var(--base-navy);
+  color: var(--base-navy);
+}
+
+.estado--espera {
+  border-color: var(--estado-espera);
+  color: var(--estado-espera);
+}
+
+.estado--exito {
+  border-color: var(--estado-exito);
+  color: var(--estado-exito);
+}
+
+.estado--gris {
+  border-color: var(--texto-tenue);
+  color: var(--texto-secundario);
+}
+
+/* ---------- 4. Tarjetas ---------- */
+/* Dato con ícono (fecha, lugar, hora). */
+.dato {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--texto-tenue);
+  letter-spacing: -0.02em;
+}
+
+.dato .icono {
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+  color: var(--texto-principal);
+  opacity: 0.6;
+}
+
+.dato--mini {
+  font-size: 8px;
+}
+
+.dato--mini .icono {
+  width: 11px;
+  height: 11px;
+}
+
+/* 4a. Tarjeta grande de actividad (listados y categorías) */
+.tarjeta-actividad {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 6px 14px;
+  border-radius: var(--radio-tarjeta);
+  border: 0.25px solid rgba(0, 0, 0, 0.2);
+  background: var(--fondo-blanco);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.tarjeta-actividad .dato,
+.tarjeta-actividad__titulo,
+.tarjeta-actividad__pie {
+  margin-inline: 10px;
+}
+
+.tarjeta-actividad__foto,
+.tarjeta-mini__foto,
+.tarjeta-recomendada__foto,
+.tarjeta-fila__foto {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--fondo-azul-suave);
+}
+
+.tarjeta-actividad__foto {
+  aspect-ratio: 2 / 1;
+  border-radius: var(--radio-pequeno);
+}
+
+.tarjeta-actividad__foto img,
+.tarjeta-mini__foto img,
+.tarjeta-recomendada__foto img,
+.tarjeta-fila__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tarjeta-actividad__titulo {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tarjeta-actividad .dato {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tarjeta-actividad__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* 4b. Tarjeta mini (Inicio: Talleres, Experiencias, "Podría interesarte") */
+.tarjeta-mini {
+  position: relative;
+  flex: 0 0 149px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 5px 5px 10px;
+  border-radius: var(--radio-tarjeta);
+  border: 0.25px solid rgba(0, 0, 0, 0.2);
+  background: var(--fondo-blanco);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.tarjeta-mini__foto {
+  height: 131px;
+  border-radius: var(--radio-pequeno);
+}
+
+.tarjeta-mini__titulo {
+  margin: 4px 4px 0;
+  min-height: 26px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 13px;
+  letter-spacing: -0.05em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Toda la tarjeta es clicable: el enlace del título cubre la tarjeta. */
+.tarjeta-mini__titulo a::after,
+.tarjeta-recomendada__titulo a::after,
+.tarjeta-fila__titulo a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.tarjeta-mini .dato {
+  margin-inline: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tarjeta-mini__pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  margin-inline: 7px 4px;
+}
+
+/* 4c. Tarjeta recomendada (Inicio) */
+.tarjeta-recomendada {
+  position: relative;
+  flex: 0 0 237px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 22px 13px 16px;
+  border-radius: var(--radio-grande);
+  border: 1px solid var(--borde-tarjeta);
+  background: var(--fondo-blanco);
+}
+
+.tarjeta-recomendada > :not(.tarjeta-recomendada__foto) {
+  padding-inline: 9px;
+}
+
+.tarjeta-recomendada__categoria {
+  font-size: 11px;
+  color: var(--texto-tenue);
+}
+
+.tarjeta-recomendada__titulo {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tarjeta-recomendada .dato {
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tarjeta-recomendada__foto {
+  height: 160px;
+  margin-top: 10px;
+  border-radius: var(--radio-grande);
+}
+
+/* 4d. Tarjeta en fila (resultados, reservas, favoritos, historial) */
+.tarjeta-fila {
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radio-tarjeta);
+  border: 1px solid var(--borde-linea);
+  background: var(--fondo-blanco);
+}
+
+.tarjeta-fila__foto {
+  height: 100%;
+  min-height: 116px;
+  border-radius: var(--radio-pequeno);
+}
+
+.tarjeta-fila__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.tarjeta-fila__etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tarjeta-fila__titulo {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.tarjeta-fila .dato {
+  color: var(--texto-secundario);
+}
+
+/* Los botones dentro de una tarjeta-fila quedan por encima del enlace que la cubre. */
+.tarjeta-fila button,
+.tarjeta-fila .boton-ver-mas {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 5. Carruseles horizontales ---------- */
+.carrusel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 4px 2px 12px;
+}
+
+.carrusel::-webkit-scrollbar {
+  display: none;
+}
+
+.carrusel > * {
+  scroll-snap-align: start;
+}
+
+/* Rejilla de tarjetas (listados): 1 columna en móvil, más en pantallas grandes. */
+.rejilla-tarjetas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .rejilla-tarjetas {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+/* ---------- 6. Encabezados de pantalla ---------- */
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 24px;
+  padding-bottom: 16px;
+}
+
+.encabezado--con-linea {
+  border-bottom: 1px solid var(--borde-linea);
+}
+
+.encabezado-titulo {
+  padding-top: 8px;
+  padding-bottom: 16px;
+}
+
+.encabezado-titulo .texto-apoyo {
+  margin-top: 8px;
+}
+
+.separador {
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: var(--borde-linea);
+}
+
+/* ---------- 7. Barra de navegación inferior ---------- */
+.barra-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 20;
+  width: min(339px, calc(100% - 32px));
+  transform: translateX(-50%);
+  border-radius: 76px;
+  background: var(--fondo-blanco);
+  box-shadow: var(--sombra-flotante);
+}
+
+.barra-nav__lista {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 57px;
+}
+
+.barra-nav__enlace {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  font-size: 13px;
+  letter-spacing: -0.05em;
+  color: var(--texto-secundario);
+}
+
+.barra-nav__enlace.es-activo {
+  font-weight: 600;
+  color: var(--base-navy);
+}
+
+/* ---------- 8. Hojas inferiores (<dialog class="hoja">) ---------- */
+.hoja {
+  width: 100%;
+  max-width: 480px;
+  max-height: 88vh;
+  margin: auto auto 0;
+  padding: 12px 24px 28px;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--fondo-blanco);
+  color: var(--texto-principal);
+  overflow-y: auto;
+}
+
+.hoja[open] {
+  animation: hoja-subir 0.25s ease-out;
+}
+
+.hoja::backdrop {
+  background: var(--fondo-velo);
+}
+
+/* Agarradera gris de arriba. */
+.hoja::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 18px;
+  border-radius: 4px;
+  background: var(--borde-linea);
+}
+
+.hoja__titulo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.hoja__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.hoja__texto {
+  margin: 10px 0 20px;
+  font-size: 14px;
+  color: var(--texto-secundario);
+}
+
+.hoja__acciones {
+  display: grid;
+  gap: 10px;
+}
+
+@keyframes hoja-subir {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .hoja {
+    margin: auto;
+    border-radius: 24px;
+  }
+}
+
+/* ---------- 9. Avisos (toast) ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(360px, calc(100% - 32px));
+  padding: 12px 16px;
+  border-radius: 12px;
+  transform: translateX(-50%);
+  background: var(--base-navy);
+  color: var(--texto-invertido);
+  box-shadow: var(--sombra-destacado);
+  animation: hoja-subir 0.2s ease-out;
+}
+
+.toast__icono {
+  width: 18px;
+  height: 18px;
+}
+
+.toast__texto {
+  flex: 1;
+  display: grid;
+  font-size: 13px;
+}
+
+.toast__texto span {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.toast__accion {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--texto-invertido);
+}
+
+/* ---------- 10. Formularios ---------- */
+.formulario {
+  display: grid;
+  gap: 14px;
+}
+
+.campo {
+  display: grid;
+  gap: 6px;
+}
+
+.campo__etiqueta {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.campo__entrada {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: var(--radio-pequeno);
+  border: 1px solid transparent;
+  background: var(--fondo-suave);
+  font-size: 14px;
+}
+
+.campo__entrada::placeholder {
+  color: var(--texto-tenue);
+}
+
+.campo__entrada:focus {
+  outline: none;
+  border-color: var(--base-azul);
+  background: var(--fondo-blanco);
+}
+
+.campo__entrada--borde {
+  background: var(--fondo-blanco);
+  border-color: var(--borde-linea);
+}
+
+.campo__entrada[readonly] {
+  color: var(--texto-secundario);
+}
+
+/* Campo que abre una lista (facultad, carrera): parece un select. */
+.campo__selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.campo__selector .icono {
+  width: 18px;
+  height: 18px;
+}
+
+.campo.tiene-error .campo__entrada {
+  border-color: var(--estado-error);
+}
+
+.campo__error {
+  font-size: 12px;
+  color: var(--estado-error);
+}
+
+.campo__ayuda {
+  font-size: 12px;
+  color: var(--texto-secundario);
+}
+
+.campo__ayuda--exito {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--base-azul);
+}
+
+.campo__ayuda .icono {
+  width: 16px;
+  height: 16px;
+}
+
+/* Interruptor (toggle) accesible: <button role="switch" aria-checked> */
+.interruptor {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 24px;
+  border-radius: var(--radio-pastilla);
+  background: var(--borde-linea);
+  transition: background-color 0.2s ease;
+}
+
+.interruptor::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--fondo-blanco);
+  transition: transform 0.2s ease;
+}
+
+.interruptor[aria-checked='true'] {
+  background: var(--base-navy);
+}
+
+.interruptor[aria-checked='true']::after {
+  transform: translateX(16px);
+}
+
+/* Opción tipo tarjeta con radio (¿Eres parte de la UCA?). */
+.opcion-radio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--borde-linea);
+  cursor: pointer;
+}
+
+.opcion-radio:has(input:checked) {
+  border: 1.5px solid var(--base-azul);
+  background: var(--fondo-azul-suave);
+}
+
+.opcion-radio input {
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--base-azul);
+}
+
+.opcion-radio__icono {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--fondo-suave);
+}
+
+.opcion-radio:has(input:checked) .opcion-radio__icono {
+  background: var(--base-azul);
+  color: var(--texto-invertido);
+}
+
+.opcion-radio__icono .icono {
+  width: 18px;
+  height: 18px;
+}
+
+.opcion-radio strong {
+  display: block;
+  font-size: 14px;
+}
+
+.opcion-radio small {
+  font-size: 12px;
+  color: var(--texto-secundario);
+}
+
+/* Lista de opciones dentro de una hoja (facultad, carrera). */
+.lista-opciones {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 16px;
+}
+
+.lista-opciones__titulo {
+  margin: 12px 0 4px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--texto-secundario);
+}
+
+.lista-opciones button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.lista-opciones button[aria-selected='true'] {
+  background: var(--fondo-azul-suave);
+  font-weight: 600;
+}
+
+.lista-opciones button .icono {
+  width: 18px;
+  height: 18px;
+  visibility: hidden;
+}
+
+.lista-opciones button[aria-selected='true'] .icono {
+  visibility: visible;
+}
+
+/* Campo de búsqueda redondeado. */
+.buscador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 45px;
+  padding: 0 16px;
+  border-radius: var(--radio-pastilla);
+  background: var(--fondo-blanco);
+}
+
+.buscador .icono {
+  width: 20px;
+  height: 20px;
+}
+
+.buscador input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  outline: none;
+}
+
+.buscador input::placeholder {
+  color: var(--texto-tenue);
+}
+
+.buscador--gris {
+  background: var(--fondo-suave);
+}
+
+/* Avatar circular con foto o iniciales (Microsoft, perfil). */
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--base-azul);
+  color: var(--texto-invertido);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 11. Estados vacíos y sin conexión ---------- */
+.estado-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 40px 0 24px;
+  text-align: center;
+}
+
+.estado-vacio img {
+  width: 220px;
+  margin-bottom: 8px;
+}
+
+.estado-vacio h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.estado-vacio p {
+  max-width: 300px;
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.estado-vacio .boton {
+  max-width: 230px;
+  margin-top: 40px;
+}
+
+.circulo-icono {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--fondo-azul-suave);
+  color: var(--base-azul);
+}
+
+.circulo-icono .icono {
+  width: 40px;
+  height: 40px;
+}
+
+.sin-conexion {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 120px var(--margen-lateral) 32px;
+  background: var(--fondo-blanco);
+}
+
+/* Botones fijos al pie de la pantalla (confirmaciones). */
+.acciones-fijas {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+/* Dentro de un estado vacío los botones ocupan todo el ancho. */
+.estado-vacio .acciones-fijas {
+  margin-top: 32px;
+}
+
+.estado-vacio .acciones-fijas .boton {
+  max-width: none;
+  margin-top: 0;
+}
+
+/* ---------- 12. Listas de pasos ("¿Qué sigue?") ---------- */
+.caja-pasos {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--borde-linea);
+}
+
+.caja-pasos__titulo {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lista-pasos {
+  display: grid;
+  gap: 12px;
+  counter-reset: paso;
+}
+
+.lista-pasos li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  counter-increment: paso;
+}
+
+.lista-pasos li::before {
+  content: counter(paso);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--fondo-azul-suave);
+  color: var(--base-azul);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ---------- 13. Pantallas por pasos ---------- */
+/* Usadas en acceso, reservas, ticket y avisos. Columna angosta que ocupa toda la altura: el botón principal
+   queda abajo, como en el prototipo móvil. */
+.pantalla-pasos {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: 28px;
+}
+
+.paso {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.paso__cabecera {
+  padding: 24px 0 20px;
+}
+
+.paso__titulo {
+  margin-top: 28px;
+}
+
+.paso__texto {
+  margin-top: 10px;
+}
+
+.paso__pie {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 28px;
+  text-align: center;
+}
+
+.paso__nota {
+  font-size: 12px;
+  color: var(--texto-secundario);
+  text-align: center;
+}
